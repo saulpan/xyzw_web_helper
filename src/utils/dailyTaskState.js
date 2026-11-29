@@ -162,9 +162,9 @@ export async function loadDailyTaskConfig(
   tokenId,
   fetchConfig = globalThis.fetch,
 ) {
-+  // 版本号必须取自 CDN 的 version.json，而不是 WebSocket 的
-+  // system_getdatabundlever (dataBundleVer)：两者是不同命名空间，
-+  // dataBundleVer 对应的数据包不会以 data/verz/config.json 形式发布。
+  // 版本号必须取自 CDN 的 version.json，而不是 WebSocket 的
+  // system_getdatabundlever (dataBundleVer)：两者是不同命名空间，
+  // dataBundleVer 对应的数据包不会以 data/verz/config.json 形式发布。
    const versionResponse = await fetchConfig(
      "https://xxz-xyzw-res.hortorgames.com/data/version.json",
      { signal: AbortSignal.timeout(15000) }, 
